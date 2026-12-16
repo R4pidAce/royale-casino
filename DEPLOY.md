@@ -75,12 +75,15 @@ Free GitHub Pages requires a public repository.
 
 ## 4. Add your own domain (optional)
 
-1. **Buy a domain** from a registrar: Cloudflare Registrar, Porkbun or Namecheap (a `.com` is about $10-15 a year).
+1. **Buy a domain.** Cheapest sensible choice: **Cloudflare Registrar** (dash.cloudflare.com, then *Domain Registration*, *Register Domains*).
+   It sells at cost, so a `.com` is about $11.17 a year, with the same price every year and free privacy protection.
+   (Some registrars advertise `.xyz` for $1-2, but those renew at $13-20 a year, so Cloudflare ends up cheaper.)
+   Pick a name such as `royalecasino.com`, or something shorter and less likely to be taken. Prices change, so check at checkout.
 2. **Point it at your host.**
 
-   *GitHub Pages:* in your registrar's DNS settings add
-   - four `A` records for the root (`@`): `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - one `CNAME` record: name `www`, value `YOUR-USERNAME.github.io`
+   *GitHub Pages (user R4pidAce):* in Cloudflare open the domain, then *DNS*, then *Records*, and add these. Set every record to **DNS only** (grey cloud), not proxied:
+   - four `A` records, name `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - one `CNAME` record, name `www`, target `r4pidace.github.io`
 
    Then in the repository go to **Settings, Pages, Custom domain**, enter `yourdomain.com` and save.
 
