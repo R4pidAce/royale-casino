@@ -203,10 +203,16 @@ function buildSeat(seat, i, s, ctx) {
 function buildBet(seat, i, s) {
   const pos = seat.human ? HUMAN_POS : SEAT_POS[s.seats.length - 1][i - 1];
   const cx = 50, cy = 46;
-  const t = seat.human ? 0.5 : pos[1] < 30 ? 0.62 : 0.42;
+  const t = seat.human ? 0.5 : 0.42;
   const bet = el('div', 'pk-bet');
-  bet.style.left = pos[0] + (cx - pos[0]) * t + '%';
-  bet.style.top = pos[1] + (cy - pos[1]) * t + '%';
+  if (!seat.human && pos[1] < 30) {
+    // Top seats: keep the chip beside the name plate so it never lands on the pot counter.
+    bet.style.left = pos[0] + (pos[0] >= 50 ? -14 : 14) + '%';
+    bet.style.top = pos[1] + 13 + '%';
+  } else {
+    bet.style.left = pos[0] + (cx - pos[0]) * t + '%';
+    bet.style.top = pos[1] + (cy - pos[1]) * t + '%';
+  }
   bet.append(el('span', 'mini-chip'), document.createTextNode(fmtChips(seat.bet)));
   return bet;
 }
