@@ -1,0 +1,87 @@
+/* Playing cards and chips (shared by blackjack, poker and the lobby art). */
+.card {
+  position: relative;
+  width: var(--cw, 80px); height: calc(var(--cw, 80px) * 1.42);
+  margin-left: calc(var(--cw, 80px) * -0.45);
+  perspective: 800px;
+  flex: none;
+}
+.card:first-child { margin-left: 0; }
+.cards.spread .card { margin-left: calc(var(--cw, 80px) * 0.08); }
+.cards.spread .card:first-child { margin-left: 0; }
+
+.card .inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(.3, .7, .3, 1); }
+.card .face, .card .back {
+  position: absolute; inset: 0;
+  border-radius: calc(var(--cw, 80px) * 0.1);
+  backface-visibility: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+.card .face {
+  color: #dff4ff;
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.1) 0%, transparent 35%),
+    linear-gradient(160deg, #12203f 0%, #0a1226 62%, #0e1b3d 100%);
+  border: 1px solid rgba(34, 228, 255, 0.55);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 14px rgba(34, 228, 255, 0.18), inset 0 0 18px rgba(34, 228, 255, 0.1);
+}
+.card.red .face {
+  color: #ff6f9d;
+  border-color: rgba(255, 62, 165, 0.6);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 14px rgba(255, 62, 165, 0.2), inset 0 0 18px rgba(255, 62, 165, 0.1);
+}
+.card .face .pip, .card .face .corner { text-shadow: 0 0 10px currentColor; }
+.card .back {
+  transform: rotateY(180deg);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(34, 228, 255, 0.55) 0 9%, rgba(34, 228, 255, 0.12) 10% 22%, transparent 23%),
+    repeating-linear-gradient(60deg, #1a1558 0 7px, #241a78 7px 14px),
+    repeating-linear-gradient(-60deg, transparent 0 7px, rgba(34, 228, 255, 0.16) 7px 8px);
+  border: calc(var(--cw, 80px) * 0.045) solid rgba(139, 92, 255, 0.9);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 16px rgba(139, 92, 255, 0.35);
+}
+.card.hidden .inner { transform: rotateY(180deg); }
+
+.corner { position: absolute; display: flex; flex-direction: column; align-items: center; font-weight: 800; line-height: 1; font-size: calc(var(--cw, 80px) * 0.26); }
+.corner small { font-size: 0.82em; font-weight: 400; }
+.corner.tl { top: 6%; left: 8%; }
+.corner.br { bottom: 6%; right: 8%; transform: rotate(180deg); }
+.pip { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: calc(var(--cw, 80px) * 0.6); }
+.pip.court { font-size: calc(var(--cw, 80px) * 0.52); font-weight: 700; }
+.pip.court span { display: flex; flex-direction: column; align-items: center; line-height: 0.9; }
+.pip.court small { font-size: 0.5em; }
+
+.card.deal { animation: dealIn 0.5s cubic-bezier(.2, .9, .3, 1) backwards; animation-delay: var(--d, 0ms); }
+.card.flip .inner { animation: flipUp 0.6s ease backwards; animation-delay: var(--fd, var(--d, 0ms)); }
+@keyframes dealIn { from { transform: translate(35vw, -55vh) rotate(28deg) scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes flipUp { from { transform: rotateY(180deg); } to { transform: rotateY(0deg); } }
+
+/* chips */
+.chip {
+  --c: #ff3ea5;
+  width: 58px; height: 58px; border-radius: 50%;
+  border: 0; padding: 0; cursor: pointer; position: relative;
+  color: #fff; font: 800 0.98rem var(--font, sans-serif);
+  background:
+    radial-gradient(circle, #0a1126 0 54%, transparent 55%),
+    repeating-conic-gradient(var(--c) 0 14deg, #0a1126 14deg 30deg);
+  box-shadow: 0 0 0 2px var(--c), 0 0 18px var(--c), 0 7px 0 rgba(0, 0, 0, 0.45);
+  transition: transform 0.12s, box-shadow 0.12s, filter 0.15s;
+}
+.chip span {
+  position: absolute; inset: 8px; border-radius: 50%;
+  border: 2px solid var(--c);
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 35% 30%, #1b2850, #0a1126 70%);
+  text-shadow: 0 0 8px var(--c);
+}
+.chip:hover:not(:disabled) { transform: translateY(-5px); }
+.chip:active:not(:disabled) { transform: translateY(2px); }
+.chip:disabled { filter: grayscale(0.9) brightness(0.5); cursor: not-allowed; }
+.chip.selected { transform: translateY(-6px) scale(1.06); box-shadow: 0 0 0 3px #fff, 0 0 28px var(--c), 0 9px 0 rgba(0, 0, 0, 0.45); }
+.chip.c1 { --c: #9aa8c8; }
+.chip.c5 { --c: #ff3ea5; }
+.chip.c25 { --c: #22e4ff; }
+.chip.c100 { --c: #8b5cff; }
+.chip.c500 { --c: #ffd166; }
+.mini-chip { display: inline-block; border-radius: 50%; background: radial-gradient(circle, #0a1126 45%, var(--gold) 46%); box-shadow: 0 0 8px rgba(255, 209, 102, 0.6); }

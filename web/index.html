@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Royale Casino</title>
+  <meta name="description" content="Royale Casino: play blackjack, roulette and Texas Hold'em poker for free, right in your browser. Play money only.">
+  <meta name="royale-backend" content="auto">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/lobby.css">
+  <link rel="stylesheet" href="css/blackjack.css">
+  <link rel="stylesheet" href="css/roulette.css">
+  <link rel="stylesheet" href="css/poker.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%99%A0%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="bg-aurora"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-vignette"></div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#/lobby" aria-label="Royale Casino lobby">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">ROYALE<em>CASINO</em></span>
+    </a>
+
+    <nav class="tabs" id="tabs" aria-label="Games">
+      <a class="tab" data-route="lobby" href="#/lobby"><i aria-hidden="true">◈</i><span>Lobby</span></a>
+      <a class="tab" data-route="blackjack" href="#/blackjack"><i aria-hidden="true">♠</i><span>Blackjack</span></a>
+      <a class="tab" data-route="roulette" href="#/roulette"><i aria-hidden="true">◎</i><span>Roulette</span></a>
+      <a class="tab" data-route="poker" href="#/poker"><i aria-hidden="true">♦</i><span>Poker</span></a>
+    </nav>
+
+    <div class="top-right">
+      <div class="bank" id="bank" hidden title="Your balance in this game">
+        <span class="bank-label" id="bankLabel">Balance</span>
+        <span class="bank-value" id="bankValue">$0</span>
+      </div>
+      <button class="icon-btn" id="btnSound" title="Toggle sound (M)" aria-pressed="true">🔊</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="view" id="view-lobby" hidden></section>
+    <section class="view" id="view-blackjack" hidden></section>
+    <section class="view" id="view-roulette" hidden></section>
+    <section class="view" id="view-poker" hidden></section>
+  </main>
+
+  <footer class="copyright">© 2026 Craig Dun. All rights reserved. &nbsp;·&nbsp; Play responsibly — no real money is used.</footer>
+
+  <div class="toast" id="toast" role="alert"></div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

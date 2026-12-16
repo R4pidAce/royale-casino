@@ -1,0 +1,27 @@
+1 ICON "icon.ico"
+
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEOS 0x4
+FILETYPE 0x1
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "Craig Dun"
+      VALUE "FileDescription", "Royale Casino - Blackjack, Roulette and Poker"
+      VALUE "FileVersion", "1.0.0.0"
+      VALUE "InternalName", "Blackjack"
+      VALUE "LegalCopyright", "Copyright (C) 2026 Craig Dun. All rights reserved."
+      VALUE "OriginalFilename", "Blackjack.exe"
+      VALUE "ProductName", "Royale Casino"
+      VALUE "ProductVersion", "1.0.0.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0409, 1200
+  END
+END

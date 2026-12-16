@@ -1,0 +1,95 @@
+/* Lobby */
+.lobby { max-width: 1240px; margin: 0 auto; padding-top: 10px; }
+
+.lobby-hero { text-align: center; margin-bottom: 30px; }
+.eyebrow { margin: 0; font-size: 0.78rem; letter-spacing: 0.5em; text-transform: uppercase; color: var(--cyan); text-shadow: 0 0 12px var(--cyan); }
+.lobby-hero h1 {
+  margin: 6px 0 8px; font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 800; letter-spacing: 0.22em;
+  text-shadow: 0 0 40px rgba(139, 92, 255, 0.55);
+}
+.lobby-hero h1 span {
+  background: linear-gradient(90deg, var(--cyan), var(--violet) 50%, var(--magenta));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  background-size: 200% 100%; animation: shimmer 6s linear infinite;
+}
+@keyframes shimmer { to { background-position: 200% 0; } }
+.tagline { margin: 0; color: var(--muted); letter-spacing: 0.06em; }
+
+.lobby-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+
+.game-card {
+  --accent: var(--cyan); --rx: 0deg; --ry: 0deg;
+  display: flex; flex-direction: column; overflow: hidden; text-decoration: none; color: var(--ink);
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.15s ease-out, box-shadow 0.25s, border-color 0.25s;
+}
+.game-card::before { --c: var(--accent); z-index: 3; }
+.game-card:hover { border-color: var(--accent); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 50px color-mix(in srgb, var(--accent) 35%, transparent); }
+
+.art {
+  position: relative; height: 200px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background:
+    radial-gradient(70% 90% at 50% 100%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.25), transparent);
+  border-bottom: 1px solid var(--line);
+}
+.art::before {
+  content: ""; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(70% 80% at 50% 60%, #000, transparent);
+  mask-image: radial-gradient(70% 80% at 50% 60%, #000, transparent);
+}
+
+/* blackjack + poker card fans */
+.fan-card { --cw: 78px; position: absolute; transform-origin: 50% 130%; transition: transform 0.35s cubic-bezier(.2, .9, .3, 1); }
+.fan-card .card { margin: 0; }
+.art-bj .fan-card { transform: translateX(calc((var(--i) - 0.5) * 70px)) rotate(calc((var(--i) - 0.5) * 16deg)); }
+.game-card:hover .art-bj .fan-card { transform: translateX(calc((var(--i) - 0.5) * 100px)) rotate(calc((var(--i) - 0.5) * 24deg)) translateY(-8px); }
+.fan5 { --cw: 62px; }
+.art-pk .fan5 { transform: translateX(calc((var(--i) - 2) * 44px)) rotate(calc((var(--i) - 2) * 9deg)) translateY(-12px); }
+.game-card:hover .art-pk .fan5 { transform: translateX(calc((var(--i) - 2) * 54px)) rotate(calc((var(--i) - 2) * 12deg)) translateY(-22px); }
+.art-chips { position: absolute; bottom: 12px; right: 22px; display: flex; gap: 4px; }
+.art-chips .chip { width: 28px; height: 28px; cursor: default; box-shadow: 0 0 0 2px var(--c), 0 0 10px var(--c); }
+
+/* roulette mini wheel */
+.mini-wheel {
+  position: relative; width: 168px; height: 168px; border-radius: 50%;
+  background:
+    radial-gradient(circle, #0a1230 0 18%, #1a2766 19% 24%, transparent 25%),
+    radial-gradient(circle, transparent 0 66%, #0a1230 67% 100%),
+    repeating-conic-gradient(#d4235f 0 4.86deg, #0d1530 4.86deg 9.73deg);
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 36px color-mix(in srgb, var(--accent) 60%, transparent), inset 0 0 30px rgba(0, 0, 0, 0.7);
+  animation: spinWheel 22s linear infinite;
+}
+.game-card:hover .mini-wheel { animation-duration: 5s; }
+.mini-ball { position: absolute; top: 20px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px #fff; }
+@keyframes spinWheel { to { transform: rotate(360deg); } }
+
+.game-card .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.game-card h2 { margin: 0; font-size: 1.5rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); text-shadow: 0 0 18px color-mix(in srgb, var(--accent) 60%, transparent); }
+.game-card p { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 0; padding: 0; }
+.tags li { padding: 3px 10px; border-radius: 999px; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.meta { display: flex; gap: 12px; margin-top: auto; padding-top: 8px; }
+.meta > div { flex: 1; display: flex; flex-direction: column; padding: 8px 12px; border-radius: 10px; background: rgba(0, 0, 0, 0.32); border: 1px solid var(--line); }
+.meta span { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.meta b { font-size: 1.15rem; font-variant-numeric: tabular-nums; color: var(--gold); }
+.play {
+  margin-top: 6px; text-align: center; padding: 11px; border-radius: 11px;
+  font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.82rem;
+  color: #fff; background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 80%, #000), color-mix(in srgb, var(--accent) 35%, #000));
+  border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  transition: box-shadow 0.2s, filter 0.2s;
+}
+.play i { font-style: normal; display: inline-block; transition: transform 0.2s; }
+.game-card:hover .play { box-shadow: 0 0 30px color-mix(in srgb, var(--accent) 60%, transparent); filter: brightness(1.15); }
+.game-card:hover .play i { transform: translateX(6px); }
+
+.lobby-foot { text-align: center; margin: 26px 0 8px; color: var(--dim); font-size: 0.78rem; letter-spacing: 0.08em; }
+
+@media (max-width: 1000px) {
+  .lobby-grid { grid-template-columns: minmax(0, 1fr); max-width: 480px; margin: 0 auto; }
+}
